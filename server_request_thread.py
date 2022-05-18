@@ -9,7 +9,7 @@ user_name="root"
 password_code="password"
 database_name="ServerDB"
 total_computing_power=0
-host_ip=Monitor.get_local_ip()
+host_ip=Monitor.get_public_ip()
 mac=Monitor.get_mac()
 mydb=mysql.connector.connect(host=host_ip,user=user_name,password=password_code,database=database_name)
 cursor=mydb.cursor()
