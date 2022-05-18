@@ -13,8 +13,8 @@ def add_record(mac,ip,table,ram=0,flops=0):
 		if not existed(mac,table):
 			
 			sub_mac=Monitor.get_mac()
-			#sub_ip=Monitor.get_public_ip()
-			sub_ip=Monitor.get_local_ip()
+			sub_ip=Monitor.get_public_ip()
+			#sub_ip=Monitor.get_local_ip()
 			if table=="network_tree":
 				sql_code="insert into network_tree(mac_address,ip_address,sub_peer_mac,sub_peer_ip) values(%s,%s,%s,%s)"
 				values=(mac,ip,sub_mac,sub_ip)
@@ -78,7 +78,9 @@ def update_record(mac,table,ram=0,flops=0):
 	update_code=''
 	values=()
 	cursor=mydb.cursor()
-	sub_peer_ip=Monitor.get_local_ip()
+	sub_peer_ip=Monitor.get_public_ip()
+	#sub_peer_ip=Monitor.get_local_ip()
+	
 	sub_mac=Monitor.get_mac()
 	
 	if table=="network_tree":
@@ -91,4 +93,3 @@ def update_record(mac,table,ram=0,flops=0):
 	mydb.commit()
 		
 			
-
