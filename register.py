@@ -3,7 +3,7 @@ from 	monitor import *
 user_name="root"
 password_code="password"
 database_name="ServerDB"
-host_ip=Monitor.get_local_ip()
+host_ip=Monitor.get_public_ip()
 mydb=mysql.connector.connect(host=host_ip,user=user_name,password=password_code,database=database_name)
 
 def add_record(mac,ip,table,ram=0,flops=0):
