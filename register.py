@@ -1,9 +1,12 @@
 import mysql.connector
 from 	monitor import *
+import datetime
 user_name="root"
 password_code="password"
 database_name="ServerDB"
-host_ip=Monitor.get_public_ip()
+#host_ip=Monitor.get_public_ip()
+host_ip=Monitor.get_local_ip()
+#host_ip="103.214.62.95"
 mydb=mysql.connector.connect(host=host_ip,user=user_name,password=password_code,database=database_name)
 
 def add_record(mac,ip,table,ram=0,flops=0):
@@ -13,14 +16,16 @@ def add_record(mac,ip,table,ram=0,flops=0):
 		if not existed(mac,table):
 			
 			sub_mac=Monitor.get_mac()
-			sub_ip=Monitor.get_public_ip()
-			#sub_ip=Monitor.get_local_ip()
+			#sub_ip=Monitor.get_public_ip()
+			sub_ip=Monitor.get_local_ip()
 			if table=="network_tree":
-				sql_code="insert into network_tree(mac_address,ip_address,sub_peer_mac,sub_peer_ip) values(%s,%s,%s,%s)"
-				values=(mac,ip,sub_mac,sub_ip)
+				sql_code="insert into network_tree(mac_address,ip_address,sub_peer_mac,sub_peer_ip,date_time) values(%s,%s,%s,%s,%s)"
+				values=(mac,ip,sub_mac,sub_ip,datetime.datetime.now())
+
 			elif table=="computing_tree":
-				sql_code="insert into computing_tree(mac_address,ip_address,sub_peer_mac,sub_peer_ip,available_flops,available_RAM) values(%s,%s,%s,%s,%s,%s)"
-				values=(mac,ip,sub_mac,sub_ip,flops,ram)
+				sql_code="insert into computing_tree(mac_address,ip_address,sub_peer_mac,sub_peer_ip,available_flops,available_RAM,date_time) values(%s,%s,%s,%s,%s,%s,%s)"
+				values=(mac,ip,sub_mac,sub_ip,flops,ram,datetime.datetime.now())
+
 			cursor.execute(sql_code,values)
 			mydb.commit()
 		else:
@@ -79,17 +84,37 @@ def update_record(mac,table,ram=0,flops=0):
 	values=()
 	cursor=mydb.cursor()
 	sub_peer_ip=Monitor.get_public_ip()
-	#sub_peer_ip=Monitor.get_local_ip()
+	sub_peer_ip=Monitor.get_local_ip()
 	
 	sub_mac=Monitor.get_mac()
 	
 	if table=="network_tree":
-			update_code="Update network_tree set sub_peer_ip=%s where mac_address=%s and sub_peer_mac=%s"
-			values=(sub_peer_ip,mac,sub_mac)
+
+			update_code="Update network_tree set sub_peer_ip=%s,date_time=%s where mac_address=%s and sub_peer_mac=%s"
+			values=(sub_peer_ip,datetime.datetime.now(),mac,sub_mac)
 	elif table=="computing_tree":
-			update_code="Update computing_tree set sub_peer_ip=%s, available_flops=%s,available_RAM=%s where mac_address=%s and sub_peer_mac=%s"
-			values=(sub_peer_ip,flops,ram, mac,sub_mac)
+			update_code="Update computing_tree set sub_peer_ip=%s, available_flops=%s,available_RAM=%s,date_time=%s where mac_address=%s and sub_peer_mac=%s"
+			values=(sub_peer_ip,flops,ram,datetime.datetime.now(), mac,sub_mac)
 	cursor.execute(update_code,values)
 	mydb.commit()
-		
+	
+def update_ip():
+	mac=Monitor.get_mac()
+	new_ip=Monitor.get_public_ip()
+	new_ip=sub_peer_ip=Monitor.get_local_ip()
+	sql_code_0="Update network_tree set sub_peer_ip=%s,date_time=%s where sub_peer_mac=%s"
+	sql_code_1="Update network_tree set ip_address=%s, date_time=%s where mac_address=%s"
+	sql_code_2="Update computing_tree set sub_peer_ip=%s, date_time=%s where sub_peer_mac=%s"
+	sql_code_3="Update computing_tree set ip_address=%s, date_time=%s where mac_address=%s"
+	values=(new_ip,datetime.datetime.now(),mac)
+	cursor=mydb.cursor()
+	cursor.execute(sql_code_0,values)
+	mydb.commit()
+	cursor.execute(sql_code_1,values)
+	mydb.commit()
+	cursor.execute(sql_code_2,values)
+	mydb.commit()
+	cursor.execute(sql_code_3,values)
+	mydb.commit()
+	
 			
