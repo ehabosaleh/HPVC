@@ -4,17 +4,21 @@ import socket
 from monitor import *
 import threading
 import pickle
+import register
 port=5050
 user_name="root"
 password_code="password"
 database_name="ServerDB"
 total_computing_power=0
-host_ip=Monitor.get_public_ip()
+#host_ip=Monitor.get_public_ip()
+host_ip=Monitor.get_local_ip()
 mac=Monitor.get_mac()
 mydb=mysql.connector.connect(host=host_ip,user=user_name,password=password_code,database=database_name)
 cursor=mydb.cursor()
 import time
+import datetime
 def get_respondents():
+	#register.update_ip()
 	s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
 	s.bind(('',port)) #banding the port to any the address the machine  happens to have
@@ -26,20 +30,16 @@ def get_respondents():
 	IPs=cursor.fetchall()
 	conn, addr= s.accept()
 	print("connected by:",addr)
-	for respondent in IPs:
-			if addr[0]==respondent[0]:
-				t=threading.Thread(target=send_request, args=(conn,))
-				t.start()
-				t.join()
-	
-
+	t=threading.Thread(target=send_request, args=(conn,))
+	t.start()
+	t.join()
 	s.close()
-	time.sleep(60)			
+	#time.sleep(60)	
+			
 def send_request(conn):
 	conn.send(bytes(pickle.dumps(["enquire",Monitor.get_mac()])))
 	conn.close()
 
 	
 	
-
 
