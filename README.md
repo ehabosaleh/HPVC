@@ -15,7 +15,7 @@ Saleh, E., Shastry, C. “Using Heuristic Search Techniques to Reduce Task Migra
 Saleh, E., Shastry, C. (2024). Simulation and Modelling of Task Migration in Distributed Systems Using SimGrid. In: Das, B., Patgiri, R., Bandyopadhyay, S., Balas, V.E., Roy, S. (eds) Modeling, Simulation and Optimization. CoMSO 2022. Smart Innovation, Systems and Technologies, vol 373. Springer, Singapore. https://doi.org/10.1007/978-981-99-6866-4_36
 
 PhD Thesis:
-https://shodhganga.inflibnet.ac.in/handle/10603/523866?utm_source=chatgpt.com
+https://shodhganga.inflibnet.ac.in/handle/10603/523866
 ```
 
 You can also generate a technical content on how the middleware works: architecture, protocol, scheduling, fault tolerance and validation. Rebuild it with
