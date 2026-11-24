@@ -1,4 +1,4 @@
-"""Global scheduler of a super-peer (paper section 3.3).
+"""Global scheduler of a super-peer (paper Saleh, E., Shastry, C. A new approach for global task scheduling in volunteer computing systems. Int. j. inf. tecnol. 15, 239–247 (2023). https://doi.org/10.1007/s41870-022-01090-w).
 
 For a super-peer i with live sub-peers j = 1..n:
 
