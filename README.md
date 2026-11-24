@@ -1,6 +1,4 @@
-# Design and Implementation of a Peer-to-Peer Middleware for High-Performance Volunteer Computing
-
-There is no central server: every volunteer runs the same program and acts as a client towards the peer that invited it (its super-peer) and as a server towards the peers it invited (its sub-peers). The peers form a tree.
+# High Performance Volunteer Computing (HP-VC) Middleware
 
 ## Documentation
 Please refer to the research papers and the thesis in which the framework designed and tested in SimGrid:
