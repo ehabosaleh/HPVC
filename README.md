@@ -3,7 +3,7 @@
 There is no central server: every volunteer runs the same program and acts as a client towards the peer that invited it (its super-peer) and as a server towards the peers it invited (its sub-peers). The peers form a tree.
 
 ## Documentation
-Please refer to both the research papers and the thesis in which the framework designed and tested in SimGrid:
+Please refer to the research papers and the thesis in which the framework designed and tested in SimGrid:
 ```
 Research Articles:
 Saleh, E., Shastry, C. A new approach for global task scheduling in volunteer computing systems. Int. j. inf. tecnol. 15, 239–247 (2023). https://doi.org/10.1007/s41870-022-01090-w
