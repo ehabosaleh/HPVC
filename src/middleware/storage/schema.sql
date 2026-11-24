@@ -1,7 +1,7 @@
 -- Schema for the middleware's local database (MySQL).
 -- Every peer keeps its own copy of these tables.
 --
---   mysql -u root -p < schema.sql
+--   mysql -u root -p < src/middleware/storage/schema.sql   (also created automatically)
 --
 -- network_tree / computing_tree hold one row per (super-peer, sub-peer) link:
 --   mac_address / ip_address / port        -> the super-peer
@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS tasks (
     PRIMARY KEY (task_id, unit_id)
 );
 
--- The project this peer belongs to and its shared secret (see security.py).
+-- The project this peer belongs to and its shared secret (see middleware.network.security).
 CREATE TABLE IF NOT EXISTS project (
     project_id   VARCHAR(64)  NOT NULL PRIMARY KEY,
     project_key  VARCHAR(128) NOT NULL,

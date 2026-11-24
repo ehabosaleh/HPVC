@@ -1,7 +1,7 @@
 """Unit tests for the parts that need no network: task splitting, the
 scheduler equations, message signing and invitations.
 
-    python -m unittest discover -s tests
+    python -m unittest discover -s tests      (or: pytest)
 """
 import os
 import sys
@@ -10,11 +10,10 @@ import unittest
 
 _tmp = tempfile.mkdtemp()
 os.environ.update(MW_DB_BACKEND="sqlite", MW_SQLITE_PATH=os.path.join(_tmp, "unit.db"), MW_NODE_ID="unit")
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src"))
 
-import scheduler  # noqa: E402
-import security  # noqa: E402
-import tasks  # noqa: E402
+from middleware.compute import scheduler, tasks  # noqa: E402
+from middleware.network import security  # noqa: E402
 
 
 class ProportionalSplit(unittest.TestCase):

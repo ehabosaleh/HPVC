@@ -13,7 +13,8 @@ import re
 import sqlite3
 import threading
 
-import config
+from middleware import config
+
 
 _local = threading.local()
 _schema_lock = threading.Lock()

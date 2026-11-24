@@ -24,13 +24,14 @@ import threading
 import time
 import uuid
 
-import config
-import db
-import protocol
-import register
-import tasks
-import work_engine
-from monitor import Monitor
+from middleware import config
+from middleware.compute import tasks
+from middleware.compute import work_engine
+from middleware.compute.monitor import Monitor
+from middleware.network import protocol
+from middleware.storage import db
+from middleware.storage import register
+
 
 MIGRATION_ROUNDS = 3
 

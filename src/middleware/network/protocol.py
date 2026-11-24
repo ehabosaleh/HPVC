@@ -5,7 +5,7 @@ Messages are JSON objects framed with a 4-byte big-endian length prefix.
 The original code used pickle, which lets any peer run arbitrary code on
 the receiver (unpickling is code execution). That is unacceptable when
 strangers' machines talk to each other, so JSON is used instead.
-Every message is also signed with the project key (see security.py); the
+Every message is also signed with the project key (see middleware.network.security); the
 receiver rejects messages from outside the project.
 
 Message types (field "type"):
@@ -27,8 +27,9 @@ import json
 import socket
 import struct
 
-import config
-import security
+from middleware import config
+from middleware.network import security
+
 
 MAX_MESSAGE = 64 * 1024 * 1024
 

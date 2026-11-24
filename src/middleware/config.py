@@ -5,6 +5,7 @@ runs on every volunteer machine without editing source files.
 """
 import os
 
+
 # --- database -------------------------------------------------------------
 # DB_BACKEND is "mysql" (default, as in the original design) or "sqlite"
 # (handy for local testing / volunteers without a MySQL server).

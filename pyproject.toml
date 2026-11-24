@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p2p-volunteer-middleware"
+dynamic = ["version"]
+description = "Peer-to-peer volunteer computing middleware without a single point of failure"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Ehab Saleh" }]
+requires-python = ">=3.9"
+dependencies = [
+    "psutil",
+    "py-cpuinfo",
+    "requests",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Topic :: System :: Distributed Computing",
+]
+
+[project.optional-dependencies]
+mysql = ["mysql-connector-python"]          # MySQL backend (default MW_DB_BACKEND)
+flops = ["pandas", "lxml"]                  # peak-FLOPS lookup in the BOINC CPU list
+dev = ["pytest"]
+
+[project.scripts]
+middleware = "middleware.cli:main"
+
+[project.gui-scripts]
+middleware-gui = "middleware.gui:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "middleware.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"middleware.storage" = ["schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

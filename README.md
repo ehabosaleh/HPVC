@@ -4,39 +4,71 @@ Peer-to-peer volunteer computing middleware, following the design in E. Saleh, B
 
 There is no central server: every volunteer runs the same program and acts as a client towards the peer that invited it (its super-peer) and as a server towards the peers it invited (its sub-peers). The peers form a tree.
 
+## Project layout
+
+```
+pyproject.toml
+src/middleware/
+    cli.py               command line (`middleware ...`)
+    gui.py               desktop interface (`middleware gui`)
+    query.py             enquire sub-peers, print total FLOPS (`middleware query`)
+    config.py            settings, all overridable with MW_* environment variables
+    network/
+        protocol.py      message framing (JSON over TCP)
+        security.py      project invitations, message signing
+        server.py        super-peer side of the socket
+        client.py        sub-peer side: join, heartbeat, failover
+    compute/
+        monitor.py       resource measurement and monitoring routine
+        work_engine.py   work engine, work pool, result pool
+        scheduler.py     global scheduler and task migration
+        tasks.py         task types volunteers can run
+    storage/
+        db.py            MySQL / SQLite connections
+        register.py      network_tree / computing_tree lookup tables
+        schema.sql
+tests/
+docs/media/             screencast of the simulation platform file
+```
+
 ## Components
 
-| Paper component | File |
+| Paper component | Module |
 |---|---|
-| TCP socket, super-peer side (query sub-peers, send jobs, receive result packets) | `server_request_thread.py`, `protocol.py` |
-| TCP socket, sub-peer side (join, report resources) | `client_listen_thread.py` |
-| Monitor / monitoring routine (3.6) | `monitor.py` |
-| Work engine, work pool, result pool (3.2, 3.4, 3.5) | `work_engine.py` |
-| Global scheduler, Eqs. (1)–(5), task migration (3.3) | `scheduler.py` |
-| Lookup tables `network_tree`, `computing_tree` (section 4) | `register.py`, `schema.sql`, `db.py` |
-| Task types (what volunteers can compute) | `tasks.py` |
-| Project invitations, message signing | `security.py` |
-| Desktop interface | `server-peer.py` |
-| Command line | `peer.py`, `peer_query.py` |
+| TCP socket, super-peer side (query sub-peers, send jobs, receive result packets) | `middleware.network.server`, `middleware.network.protocol` |
+| TCP socket, sub-peer side (join, report resources) | `middleware.network.client` |
+| Monitor / monitoring routine (3.6) | `middleware.compute.monitor` |
+| Work engine, work pool, result pool (3.2, 3.4, 3.5) | `middleware.compute.work_engine` |
+| Global scheduler, Eqs. (1)–(5), task migration (3.3) | `middleware.compute.scheduler` |
+| Lookup tables `network_tree`, `computing_tree` (section 4) | `middleware.storage.register`, `middleware.storage.db` |
+| Task types (what volunteers can compute) | `middleware.compute.tasks` |
+| Project invitations, message signing | `middleware.network.security` |
+| Desktop interface | `middleware.gui` |
+| Command line | `middleware.cli`, `middleware.query` |
 
 ## Running
 
 ```sh
-pip install -r requirements.txt
-mysql -u root -p < schema.sql          # tables are also created on first start
+pip install .                 # or: pip install -e ".[dev]" while developing
+pip install ".[mysql]"        # MySQL backend (the default MW_DB_BACKEND)
+pip install ".[flops]"        # optional: look up the CPU's peak FLOPS in BOINC's list
 
-python peer.py run                          # creates a project; prints an invitation
-python peer.py invite                       # print this peer's invitation again
-python peer.py run --invite mwinv:...       # a volunteer accepting an invitation
-python peer.py submit monte_carlo_pi '{"samples": 5000000}'
-python peer.py status
-python peer.py leave <super-peer-id>
-python server-peer.py --invite mwinv:...    # same, with the Tk interface
+middleware run                          # creates a project; prints an invitation
+middleware invite                       # print this peer's invitation again
+middleware run --invite mwinv:...       # a volunteer accepting an invitation
+middleware submit monte_carlo_pi '{"samples": 5000000}'
+middleware status
+middleware query
+middleware leave <super-peer-id>
+middleware gui --invite mwinv:...       # same, with the Tk interface
 ```
+
+`python -m middleware ...` works too. The tables are created on first start
+(or by hand: `mysql -u root -p < src/middleware/storage/schema.sql`).
 
 Any member can print an invitation, so the network grows the way the paper describes: each volunteer can invite others, who become its sub-peers. The CLI commands read the project key from the local database, so run them with the same `MW_DB_*` / `MW_SQLITE_PATH` settings as the peer.
 
-All settings are environment variables (see `config.py`): `MW_DB_*` for the database (`MW_DB_BACKEND=sqlite` needs no MySQL server), `MW_PORT`,
+All settings are environment variables (see `src/middleware/config.py`): `MW_DB_*` for the database (`MW_DB_BACKEND=sqlite` needs no MySQL server), `MW_PORT`,
 `MW_AVAILABILITY_THRESHOLD` (50 %), `MW_BUSY_AFTER` (600 s), `MW_MONITOR_INTERVAL`
 (60 s), and `MW_NODE_ID` / `MW_SQLITE_PATH` to run several peers on one machine.
 
@@ -68,7 +100,8 @@ All settings are environment variables (see `config.py`): `MW_DB_*` for the data
 ## Tests
 
 ```sh
-python -m unittest discover -s tests       # about 15 seconds
+pip install -e ".[dev]"
+pytest                                     # or: python -m unittest discover -s tests
 ```
 
 `tests/test_units.py` covers task splitting, Eqs. (3) and (5), RSD, signing

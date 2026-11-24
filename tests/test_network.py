@@ -9,7 +9,7 @@ Tree built by invitations:      A
 Then: jobs, outsiders, loop prevention, a busy volunteer, and failover when
 a super-peer and then the root disappear.
 
-    python -m unittest tests.test_network      (takes about a minute)
+    python -m unittest tests.test_network      (about 15 seconds)
 """
 import os
 import socket
@@ -22,14 +22,14 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _tmp = tempfile.mkdtemp()
 os.environ.update(MW_DB_BACKEND="sqlite", MW_SQLITE_PATH=os.path.join(_tmp, "client.db"), MW_NODE_ID="tester")
-sys.path.insert(0, ROOT)
+SRC = os.path.join(ROOT, "src")
+sys.path.insert(0, SRC)
 
-import protocol  # noqa: E402
-import security  # noqa: E402
+from middleware.network import protocol, security  # noqa: E402
 
 COMMON = dict(MW_DB_BACKEND="sqlite", MW_ADVERTISE_IP="127.0.0.1", MW_HEARTBEAT_INTERVAL="1",
               MW_STALE_AFTER="4", MW_FAILOVER_AFTER="3", MW_PRUNE_AFTER="60", MW_MONITOR_INTERVAL="1",
-              MW_PAUSE_POLL="0.2", PYTHONUNBUFFERED="1")
+              MW_PAUSE_POLL="0.2", PYTHONUNBUFFERED="1", PYTHONPATH=SRC)
 
 
 def free_port():
@@ -58,7 +58,7 @@ class Peer:
         self.proc = None
 
     def start(self, invitation=None):
-        cmd = [sys.executable, "peer.py", "run", "--port", str(self.port)]
+        cmd = [sys.executable, "-m", "middleware", "run", "--port", str(self.port)]
         if invitation:
             cmd += ["--invite", invitation]
         self.log = open(os.path.join(_tmp, self.name + ".log"), "w")
@@ -71,7 +71,7 @@ class Peer:
             return True
 
     def invitation(self):
-        out = subprocess.run([sys.executable, "peer.py", "invite", "--host", "127.0.0.1", "--port", str(self.port)],
+        out = subprocess.run([sys.executable, "-m", "middleware", "invite", "--host", "127.0.0.1", "--port", str(self.port)],
                              cwd=ROOT, env=self.env, capture_output=True, text=True, check=True)
         return out.stdout.strip()
 

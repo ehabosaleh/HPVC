@@ -18,7 +18,8 @@ import json
 import secrets
 import time
 
-import db
+from middleware.storage import db
+
 
 MAX_CLOCK_SKEW = 300  # seconds a signed message stays valid (limits replay)
 INVITE_PREFIX = "mwinv:"

@@ -18,10 +18,11 @@ import os
 import threading
 import time
 
-import config
-import monitor
-import tasks
-from monitor import Monitor
+from middleware import config
+from middleware.compute import monitor
+from middleware.compute import tasks
+from middleware.compute.monitor import Monitor
+
 
 HIBERNATED = "hibernated"
 RUNNING = "running"
