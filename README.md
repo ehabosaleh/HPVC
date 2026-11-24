@@ -46,7 +46,7 @@ tests/
 
 ## Components
 
-| Paper component | Module |
+| Middleware component | Module |
 |---|---|
 | TCP socket, super-peer side (query sub-peers, send jobs, receive result packets) | `middleware.network.server`, `middleware.network.protocol` |
 | TCP socket, sub-peer side (join, report resources) | `middleware.network.client` |
@@ -79,7 +79,7 @@ middleware gui --invite mwinv:...       # same, with the Tk interface
 `python -m middleware ...` works too. The tables are created on first start
 (or by hand: `mysql -u root -p < src/middleware/storage/schema.sql`).
 
-Any member can print an invitation, so the network grows the way the paper describes: each volunteer can invite others, who become its sub-peers. The CLI commands read the project key from the local database, so run them with the same `MW_DB_*` / `MW_SQLITE_PATH` settings as the peer.
+Any member can print an invitation, so the network grows: each volunteer can invite others, who become its sub-peers. The CLI commands read the project key from the local database, so run them with the same `MW_DB_*` / `MW_SQLITE_PATH` settings as the peer.
 
 All settings are environment variables (see `src/middleware/config.py`): `MW_DB_*` for the database (`MW_DB_BACKEND=sqlite` needs no MySQL server), `MW_PORT`,
 `MW_AVAILABILITY_THRESHOLD` (50 %), `MW_BUSY_AFTER` (600 s), `MW_MONITOR_INTERVAL`
