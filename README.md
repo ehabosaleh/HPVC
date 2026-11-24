@@ -4,6 +4,12 @@ Peer-to-peer volunteer computing middleware, following the design in E. Saleh, B
 
 There is no central server: every volunteer runs the same program and acts as a client towards the peer that invited it (its super-peer) and as a server towards the peers it invited (its sub-peers). The peers form a tree.
 
+## Documentation
+
+[docs/middleware-technical-report.pdf](docs/middleware-technical-report.pdf) is a technical report on how
+the middleware works: architecture, protocol, scheduling, fault tolerance and validation. Rebuild it with
+`pip install reportlab && python docs/paper/make_pdf.py`.
+
 ## Project layout
 
 ```
@@ -28,7 +34,7 @@ src/middleware/
         register.py      network_tree / computing_tree lookup tables
         schema.sql
 tests/
-docs/media/             screencast of the simulation platform file
+docs/                   technical report (PDF and its generator), screencast
 ```
 
 ## Components
