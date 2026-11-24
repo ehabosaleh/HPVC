@@ -42,7 +42,6 @@ src/middleware/
         register.py      network_tree / computing_tree lookup tables
         schema.sql
 tests/
-docs/                   technical report (PDF and its generator), screencast
 ```
 
 ## Components
