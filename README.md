@@ -1,6 +1,4 @@
-# middle-ware
-
-Peer-to-peer volunteer computing middleware, following the design in E. Saleh, B. S. Chandrasekar, *Development of a new framework for high performance volunteer computing*, Int. J. Inf. Technol. (2024), doi:10.1007/s41870-024-02278-y.
+# Design and Implementation of a Peer-to-Peer Middleware for High-Performance Volunteer Computing
 
 There is no central server: every volunteer runs the same program and acts as a client towards the peer that invited it (its super-peer) and as a server towards the peers it invited (its sub-peers). The peers form a tree.
 
