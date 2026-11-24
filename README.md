@@ -50,10 +50,10 @@ tests/
 |---|---|
 | TCP socket, super-peer side (query sub-peers, send jobs, receive result packets) | `middleware.network.server`, `middleware.network.protocol` |
 | TCP socket, sub-peer side (join, report resources) | `middleware.network.client` |
-| Monitor / monitoring routine (3.6) | `middleware.compute.monitor` |
-| Work engine, work pool, result pool (3.2, 3.4, 3.5) | `middleware.compute.work_engine` |
-| Global scheduler, Eqs. (1)–(5), task migration (3.3) | `middleware.compute.scheduler` |
-| Lookup tables `network_tree`, `computing_tree` (section 4) | `middleware.storage.register`, `middleware.storage.db` |
+| Monitor / monitoring routine | `middleware.compute.monitor` |
+| Work engine, work pool, result pool | `middleware.compute.work_engine` |
+| Global scheduler, task migration| `middleware.compute.scheduler` |
+| Lookup tables `network_tree`, `computing_tree` | `middleware.storage.register`, `middleware.storage.db` |
 | Task types (what volunteers can compute) | `middleware.compute.tasks` |
 | Project invitations, message signing | `middleware.network.security` |
 | Desktop interface | `middleware.gui` |
@@ -89,8 +89,8 @@ All settings are environment variables (see `src/middleware/config.py`): `MW_DB_
 
 1. A job is submitted to any peer; it goes into that peer's work pool.
 2. The scheduler gives this peer and each live sub-peer a share proportional to
-   its available FLOPS (Eq. 5). A sub-peer that has its own sub-peers reports the
-   FLOPS of its whole subtree (Eq. 2) and splits its share again.
+   its available FLOPS. A sub-peer that has its own sub-peers reports the
+   FLOPS of its whole subtree and splits its share again.
 3. Each work engine runs its share in chunks. Below 50 % CPU availability it
    pauses; after 10 minutes unavailable it terminates and returns the unfinished
    chunks as leftover work in its result packet.
@@ -106,7 +106,7 @@ All settings are environment variables (see `src/middleware/config.py`): `MW_DB_
   the next peer up their chain of ancestors, taking their subtrees with them.
 - If the root fails, its sub-peers each join the live sibling with the
   smallest identifier, and that sibling becomes the new root. The network
-  survives, which removes BOINC's single point of failure (paper, section 1).
+  survives, which removes BOINC's single point of failure.
 - A peer never accepts a join from a peer above it in the tree, and tasks
   carry their path, so loops cannot form.
 
@@ -117,7 +117,7 @@ pip install -e ".[dev]"
 pytest                                     # or: python -m unittest discover -s tests
 ```
 
-`tests/test_units.py` covers task splitting, Eqs. (3) and (5), RSD, signing
+`tests/test_units.py` covers task splitting, RSD, signing
 and invitations. `tests/test_network.py` starts five real peers and covers:
 - building the tree by invitation
 - jobs over the whole tree
