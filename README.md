@@ -1,14 +1,22 @@
-# middle-ware
-
-Peer-to-peer volunteer computing middleware, following the design in E. Saleh, B. S. Chandrasekar, *Development of a new framework for high performance volunteer computing*, Int. J. Inf. Technol. (2024), doi:10.1007/s41870-024-02278-y.
-
-There is no central server: every volunteer runs the same program and acts as a client towards the peer that invited it (its super-peer) and as a server towards the peers it invited (its sub-peers). The peers form a tree.
+# High Performance Volunteer Computing (HPVC) Middleware
 
 ## Documentation
+Please refer to the research papers and the thesis in which the framework designed and tested in SimGrid:
+```
+Research Articles:
+Saleh, E., Shastry, C. A new approach for global task scheduling in volunteer computing systems. Int. j. inf. tecnol. 15, 239–247 (2023). https://doi.org/10.1007/s41870-022-01090-w
 
-[docs/middleware-technical-report.pdf](docs/middleware-technical-report.pdf) is a technical report on how
-the middleware works: architecture, protocol, scheduling, fault tolerance and validation. Rebuild it with
-`pip install reportlab && python docs/paper/make_pdf.py`.
+Saleh, E., Chandrasekar, B.S. Development of a new framework for high performance volunteer computing. Int. j. inf. tecnol. (2024). https://doi.org/10.1007/s41870-024-02278-y
+
+E. Saleh and C. Shastry, "Task Migration in Volunteer Computing Systems," 2022 4th International Conference on Advances in Computing, Communication Control and Networking (ICAC3N), Greater Noida, India, 2022, pp. 2076-2079, doi: 10.1109/ICAC3N56670.2022.10074085. keywords: {Measurement;Distributed processing;Data centers;Simulation;Computer applications;Peer-to-peer computing;Servers;Distributed Systems;Volunteer Computing;Task Migration;Peer-to-Peer},
+
+Saleh, E., Shastry, C. “Using Heuristic Search Techniques to Reduce Task Migrations in Peer-to-Peer Volunteer Computing Networks”, Periodica Polytechnica Electrical Engineering and Computer Science, 67(3), pp. 355–367, 2023. https://doi.org/10.3311/PPee.21206
+
+Saleh, E., Shastry, C. (2024). Simulation and Modelling of Task Migration in Distributed Systems Using SimGrid. In: Das, B., Patgiri, R., Bandyopadhyay, S., Balas, V.E., Roy, S. (eds) Modeling, Simulation and Optimization. CoMSO 2022. Smart Innovation, Systems and Technologies, vol 373. Springer, Singapore. https://doi.org/10.1007/978-981-99-6866-4_36
+
+PhD Thesis:
+https://shodhganga.inflibnet.ac.in/handle/10603/523866
+```
 
 ## Project layout
 
