@@ -1,6 +1,6 @@
-"""Work Engine, Work Pool and Result Pool (paper sections 3.2, 3.4, 3.5).
+"""Work Engine, Work Pool and Result Pool.
 
-Engine states (Fig. 5):
+Engine states:
 
     HIBERNATED --job received--> RUNNING
     RUNNING  --availability < threshold--> PAUSING
@@ -29,7 +29,7 @@ RUNNING = "running"
 PAUSING = "pausing"
 TERMINATED = "terminated"
 
-COMPLETED = "completed"   # completion status of a result packet
+COMPLETED = "completed"  
 PARTIAL = "partial"
 FAILED = "failed"
 
