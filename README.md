@@ -4,7 +4,7 @@ Peer-to-peer volunteer computing middleware, following the design in E. Saleh, B
 
 There is no central server: every volunteer runs the same program and acts as a client towards the peer that invited it (its super-peer) and as a server towards the peers it invited (its sub-peers). The peers form a tree.
 
-## Components (paper, Fig. 4)
+## Components
 
 | Paper component | File |
 |---|---|
@@ -79,18 +79,3 @@ and invitations. `tests/test_network.py` starts five real peers and covers:
 - loop prevention
 - migrating work away from a busy volunteer
 - failover after a super-peer fails, and after the root fails
-
-## Security
-
-The paper proposes `exec()` for the work engine. Running code received from
-other machines would let any peer take over every volunteer's computer, so
-peers only run the task types registered in `tasks.py`, and messages are JSON
-rather than pickle.
-
-Messages are signed with the project key (HMAC-SHA256) and expire after five
-minutes, so only holders of an invitation can join, submit work or give
-orders to a peer. Traffic is not encrypted. Every member holds the key, so
-the system does not protect against a malicious member, for example one
-returning wrong results. Use BOINC-style replication (paper, section 2.2) for
-that. Running arbitrary project code safely needs a sandbox (VM
-or container), as the paper notes.
