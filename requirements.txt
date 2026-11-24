@@ -1,0 +1,6 @@
+psutil
+py-cpuinfo
+requests
+mysql-connector-python   # only needed for the MySQL backend
+pandas                   # optional: peak-FLOPS lookup in the BOINC CPU list
+lxml                     # optional: used by pandas.read_html

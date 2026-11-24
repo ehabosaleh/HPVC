@@ -1,25 +1,23 @@
-from server_request_thread import *
-from client_listen_thread import *
-from monitor import *
-import threading
-from monitoring import*
-from mysql import *
+"""Super-peer query: ask every sub-peer for fresh resources (section 3.1,
+"send query requests to the connected sub-peer(s)") and print the
+accumulated computing power of this subtree (Eq. 2).
+
+Run it on a machine whose peer is running:  python peer_query.py
+"""
+import register
+from monitor import Monitor
+from server_request_thread import get_respondents
 
 
-user_name="root"
-password_code="password"
-database_name="ServerDB"
-host_ip=Monitor.get_local_ip()
-mydb=mysql.connector.connect(host=host_ip,user=user_name,password=password_code,database=database_name)
-cursor=mydb.cursor()
-my_mac=Monitoring.get_mac()
-sql_code="select sub_peer_ip from network_tree where mac_address=%s"
-values=(my_mac)
-cursor.execute(sql_code,values)
-results=cursor.fetchall()
+def main():
+	answered = get_respondents()
+	print("this peer:", Monitor.get_mac(), "local FLOPS (Eq. 1): %.2f" % Monitor.available_flops())
+	for peer in register.sub_peers(only_alive=False):
+		mark = "answered" if peer["mac"] in answered else "no answer"
+		print("  sub-peer %-20s %-15s flops=%-10.2f ram=%5.1f%%  %s"
+		      % (peer["mac"], peer["ip"], peer["flops"], peer["ram"], mark))
+	print("total FLOPS (Eq. 2): %.2f" % register.total_computing_power())
 
-for peer in results:
-	
-	server_request=threading.Thread(target=get_respondents, args=())
-	server_request.start()
-	server_request.join()
+
+if __name__ == "__main__":
+	main()
