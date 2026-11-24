@@ -1,0 +1,99 @@
+{
+ "A_flops": 471.597,
+ "A_total": 1846.850958660522,
+ "subs": [
+  [
+   "B",
+   927.093
+  ],
+  [
+   "C",
+   448.161
+  ]
+ ],
+ "runs": [
+  {
+   "task": "count_primes",
+   "params": {
+    "start": 0,
+    "end": 2000000
+   },
+   "wall": 0.512,
+   "result": {
+    "count": 148933,
+    "range": [
+     0,
+     2000000
+    ]
+   },
+   "participants": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "peer_times": {
+    "A": 0.415,
+    "B": 0.4594,
+    "D": 0.4938,
+    "C": 0.5013
+   },
+   "rsd": 7.3,
+   "complete": true
+  },
+  {
+   "task": "count_primes",
+   "params": {
+    "start": 0,
+    "end": 5000000
+   },
+   "wall": 1.257,
+   "result": {
+    "count": 348513,
+    "range": [
+     0,
+     5000000
+    ]
+   },
+   "participants": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "peer_times": {
+    "A": 0.3419,
+    "C": 0.6534,
+    "B": 0.5195,
+    "D": 1.2484
+   },
+   "rsd": 49.27,
+   "complete": true
+  },
+  {
+   "task": "monte_carlo_pi",
+   "params": {
+    "samples": 20000000
+   },
+   "wall": 0.83,
+   "result": {
+    "pi": 3.1413358,
+    "samples": 20000000
+   },
+   "participants": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "peer_times": {
+    "A": 0.1294,
+    "C": 0.1512,
+    "D": 0.1432,
+    "B": 0.8178
+   },
+   "rsd": 94.41,
+   "complete": true
+  }
+ ]
+}
