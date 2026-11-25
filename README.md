@@ -1,4 +1,4 @@
-# High Performance Volunteer Computing (HPVC) Middleware
+# High Performance Volunteer Computing (HPVC)
 
 ## Documentation
 Please refer to the research papers and the thesis in which the framework designed and tested in SimGrid:
