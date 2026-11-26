@@ -1,21 +1,3 @@
-"""Command-line interface: ``middleware <command>`` (or ``python -m middleware``).
-
-Start a peer (it acts as client and server at the same time):
-
-    middleware run                          # first peer: creates the project
-    middleware invite                       # print an invitation to share
-    middleware run --invite mwinv:...       # accept an invitation (join)
-    middleware run --join 10.0.0.5:5050     # a member attaching to another member
-    middleware gui [--invite mwinv:...]     # the same, with the desktop interface
-
-Talk to a running peer (uses the same database, hence the same project key):
-
-    middleware status  [--peer HOST:PORT]
-    middleware submit monte_carlo_pi '{"samples": 2000000}' [--peer HOST:PORT]
-    middleware query                        # enquire sub-peers, print total FLOPS
-    middleware leave SUPER_PEER_ID
-    middleware tasks                        # list the available task types
-"""
 import argparse
 import json
 import sys
@@ -68,7 +50,7 @@ def cmd_run(args):
 
 
 def cmd_gui(args):
-    from middleware import gui  # imported here: tkinter is not always installed
+    from middleware import gui  
     gui.run(args.port, args.invite, args.join)
 
 
