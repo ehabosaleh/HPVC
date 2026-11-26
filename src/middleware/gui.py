@@ -1,11 +1,3 @@
-"""Desktop interface of a peer (runs the peer itself in the background).
-
-    middleware gui [--port 5050] [--invite mwinv:...]      (or: middleware-gui)
-
-Shows this machine's resources and work-engine state, its sub-peers with the
-FLOPS they offer, lets the user accept an invitation (join a super-peer) and
-submit jobs that the global scheduler spreads over the network.
-"""
 import json
 import sys
 import threading
