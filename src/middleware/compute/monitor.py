@@ -9,7 +9,6 @@ from middleware import config
 
 
 class Monitor():
-    """Measures the resources this volunteer machine can offer."""
     cpu_list_0 = 'https://boinc.bakerlab.org/rosetta/cpu_list.php'
     cpu_list_1 = 'https://setiathome.berkeley.edu/cpu_list.php'
     DEFAULT_PEAK_FLOPS = 50
